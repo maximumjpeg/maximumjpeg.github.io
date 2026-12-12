@@ -1,0 +1,255 @@
+/* 1. Use a more-intuitive box-sizing model */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+/* 2. Remove default margin */
+*:not(dialog) {
+  margin: 0;
+}
+
+/* 3. Enable keyword animations */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    interpolate-size: allow-keywords;
+  }
+}
+
+body {
+  /* 4. Increase line-height */
+  line-height: 1.5;
+  /* 5. Improve text rendering */
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 6. Improve media defaults */
+img, picture, video, canvas, svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* 7. Inherit fonts for form controls */
+input, button, textarea, select {
+  font: inherit;
+}
+
+/* 8. Avoid text overflows */
+p, h1, h2, h3, h4, h5, h6 {
+  overflow-wrap: break-word;
+}
+
+/* 9. Improve line wrapping */
+p {
+  text-wrap: pretty;
+}
+h1, h2, h3, h4, h5, h6 {
+  text-wrap: balance;
+}
+
+/*
+  10. Create a root stacking context
+*/
+#root, #__next {
+  isolation: isolate;
+}
+
+/* App CSS */
+@media (max-width: 768px) {
+  #hero-section {
+    grid-template-columns: 1fr;
+    padding-block: var(--space-2xl);
+    gap: var(--space-xl);
+  }
+}
+
+#nav-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 80px;
+  max-width: var(--max-content-width);
+  padding-inline: var(--page-padding);
+  margin: 0 auto;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.nav-logo {
+  font-family: var(--font-heading);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -1px;
+  color: var(--color-text);
+  /* text-decoration: none; */
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xl);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  text-decoration: none;
+}
+
+
+.nav-links .contact-btn {
+  background-color: var(--color-accent-text);
+  color: white;
+  padding: 10px 20px;
+  border-radius: var(--radius-md);
+  transition: background-color 200ms ease;
+}
+
+.nav-links .contact-btn:hover {
+  background-color: var(--color-accent-hover);
+  color: white;
+}
+
+#hero-section {
+  max-width: var(--max-content-width);
+  margin: 0 auto;
+  padding: var(--space-4xl) var(--page-padding);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: var(--space-2xl);
+}
+
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-lg);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
+
+.btn-primary,
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 24px;
+  border-radius: var(--radius-sm);
+  font-weight: 500;
+  font-size: 15px;
+  transition: background-color 200ms ease;
+}
+
+.btn-primary {
+  background-color: var(--color-accent-text);
+  color: white;
+}
+
+.btn-secondary {
+  border: 1px solid var(--color-text-secondary);
+  color: var(--color-text);
+}
+
+.btn-primary:hover {
+  background-color: var(--color-surface-dark);
+}
+
+.btn-secondary:hover {
+  background-color: var(--color-accent-soft);
+}
+
+.hero-label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--color-accent-text);
+}
+
+.hero-content h1 {
+  font-family: var(--font-heading);
+  font-size: clamp(36px, 4.5vw, 72px);
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+  font-weight: 700;
+}
+
+.hero-description {
+  font-size: 17px;
+  line-height: 1.7;
+  max-width: 480px;
+  color: var(--color-text-secondary);
+}
+
+.hero-visual {
+  width: 100%;
+  max-width: 500px;
+  justify-self: center;
+}
+
+.hero-visual img
+{
+  display: block;
+  width: 100%;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+}
+
+.hero-visual video {
+  overflow: hidden;
+  box-shadow:0 0 15px var(--color-accent-text);
+}
+
+#tech-stack {
+  max-width: var(--max-content-width);
+  margin: 0 auto;
+  padding: var(--space-xl) var(--page-padding);
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-block: 32px;
+}
+
+#tech-stack .section-label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--color-accent-text);
+}
+
+.tech-list {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: clamp(20px, 4vw, 56px);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.tech-list li {
+  font-family: var(--font-heading);
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+}
+
+.project-card img,
+.project-card video {
+  width: 100%;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+  border-radius: 16px;
+  display: block;
+}
