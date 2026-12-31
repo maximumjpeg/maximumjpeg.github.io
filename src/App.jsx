@@ -1,5 +1,8 @@
 import './App.css'
+import Projects from './data/projects.js';
+import ProjectCard from './components/ProjectCard.jsx';
 import gameplay from './assets/MechaDemoVid.webm';
+
 
 const technologies = [
   'JavaScript',
@@ -16,8 +19,8 @@ function App() {
     <div id="app-wrapper">
       <header id="nav-bar-wrapper">
         <nav id="nav-bar" aria-label="Main Navigation">
-          <a href="/" class="logo">{'<J ADDLEMAN>'}</a>
-          <ul class="nav-links">
+          <a href="/" className="logo">{'<J ADDLEMAN>'}</a>
+          <ul className="nav-links">
             <li><a href="#home" aria-current="page">Home</a></li>
             <li><a href="#projects">Projects</a></li>
             <li><a href="#about">About</a></li>
@@ -50,7 +53,7 @@ function App() {
               autoPlay
               loop
               muted
-              playsInLine
+              playsInline
               />
           </div>
         </section>
@@ -63,7 +66,15 @@ function App() {
             ))}
           </ul>
         </section>
-        <section id="projects-wrapper">Projects Section</section>
+        <section id="projects-wrapper">
+          <div id="projects-header-wrapper">
+          <h1 id="projects-header">Projects</h1>
+          <button id="expand-projects-btn">{'View all ->'}</button>
+          </div>
+          <div id="project-gallery-wrapper">
+            {Projects.map((project) => <ProjectCard project={project} />)}
+          </div>
+        </section>
         <section id="about-me">About Me Section</section>
       </main>
 

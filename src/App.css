@@ -203,7 +203,7 @@ h1, h2, h3, h4, h5, h6 {
 
 .hero-visual video {
   overflow: hidden;
-  box-shadow:0 0 15px var(--color-accent-text);
+  box-shadow:0 0 30px var(--color-accent-text);
 }
 
 #tech-stack {
@@ -252,4 +252,29 @@ h1, h2, h3, h4, h5, h6 {
   object-fit: cover;
   border-radius: 16px;
   display: block;
+}
+
+#projects-wrapper {
+  max-width: var(--max-content-width);
+  margin: 0 auto;
+  padding: var(--space-xl) var(--page-padding);
+  border-bottom: 1px solid var(--color-border);
+}
+
+#projects-header-wrapper {
+  display: flex;
+  justify-content: space-between;
+  margin: auto auto;
+}
+
+#expand-projects-btn{
+  all: unset;
+  background-color: var(--color-bg);
+
+}
+
+#expand-projects-btn:hover{
+  all: unset;
+  background-color: var(--color-accent-hover);
+  border-radius: var(--radius-sm);
 }
